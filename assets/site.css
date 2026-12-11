@@ -152,9 +152,10 @@ main:focus, section[tabindex="-1"]:focus, h1[tabindex="-1"]:focus { outline: non
 .hero-period strong { display: inline-block; background: var(--accent-strong); color: var(--white); padding: 6px 12px; border-radius: var(--r-pill); font-size: 13px; font-weight: 600; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: var(--s3); }
 .hero-actions .btn-primary { border-color: rgba(255, 255, 255, .35); }
-.hero-media { position: relative; min-height: 0; background: var(--primary); }
+/* Banner selalu tampil utuh 16:9 (sama dengan bingkai crop di dashboard), di tengah kolom */
+.hero-media { position: relative; min-height: 0; display: flex; align-items: center; background: var(--dark); }
 .hero-media:empty { display: none; }
-.hero-media img { width: 100%; height: 100%; min-height: 220px; object-fit: cover; }
+.hero-media img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
 .hero .tag-scope { background: rgba(255, 255, 255, .14); color: var(--white); }
 
 /* ---------- Strip informasi utama ---------- */
