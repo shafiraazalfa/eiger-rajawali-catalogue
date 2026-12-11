@@ -85,7 +85,9 @@
     }).join('') + '</div></div>' : '';
     // Header
     var logo = img(b.logo);
-    $('brand-word').outerHTML = logo ? '<img class="brand-logo" id="brand-word" src="' + esc(logo) + '" alt="EIGER" width="120" height="32">' : '<span class="brand-word" id="brand-word">EIGER</span>';
+    // Logo lengkap dari dashboard (Info Cabang) menggantikan simbol + tulisan bawaan; bila kosong pakai simbol bawaan.
+    $('brand-word').outerHTML = logo ? '<img class="brand-logo" id="brand-word" src="' + esc(logo) + '" alt="EIGER" width="120" height="32">' : '<span class="brand-word sr-only" id="brand-word">EIGER</span>';
+    $('brand-mark').hidden = !!logo;
     setLink($('header-wa'), chatUrl()); setLink($('wa-float'), chatUrl()); setLink($('loc-wa'), chatUrl());
     renderHero(); renderInfoStrip(); renderPromos(); renderCategories(); renderFilters(); renderCatalog();
     // Lokasi
